@@ -2,65 +2,35 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHead } from '@/components/PageHead'
 import { celebrations } from '@/content/celebrations'
-import { press, words } from '@/content/house'
+import { press, services, words } from '@/content/house'
 import { places } from '@/content/places'
 import { site } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'Credentials',
-  description: `What families say about ${site.name}, the places we work and how we keep their confidence.`,
+  description: `Client reviews of ${site.name}, and the places where we plan weddings and events.`,
 }
 
-const discretion = [
-  { name: 'A mutual NDA, offered first', line: 'Before the first meeting, not after it. If your family office has its own, we will sign that instead.' },
-  { name: 'Consent for every photograph', line: 'No wedding appears in our work, our journal or our social media without the family’s written consent.' },
-  { name: 'Guests who stay private', line: 'Photography rules and guest access are agreed with the family and briefed to every vendor.' },
-  { name: 'A private archive', line: 'Our full portfolio is shared after a first meeting, one expiring link per family.' },
-]
-
 export default function CredentialsPage() {
-  const india = places.filter((p) => !p.abroad).length
-  const abroad = places.filter((p) => p.abroad).length
-
   return (
     <>
-      <PageHead
-        label="Credentials"
-        title="What families say, and what we keep."
-        lede="We do not count awards. These are the things families ask about before they trust a house with a wedding."
-      />
+      <PageHead label="Credentials" title="What our clients say." lede="Real words from families and companies we have worked with." />
 
-      {/* SAMPLE figures: from content/site.ts and the content lists */}
-      <section className="grid figures" aria-label="The house in figures">
-        <div><b>{site.foundedYear}</b><span className="label">Making weddings since</span></div>
-        {site.availability.show && <div><b>{site.availability.perSeason}</b><span className="label">Weddings a season, at most</span></div>}
-        <div><b>{india + abroad}</b><span className="label">Palaces and places, {abroad} abroad</span></div>
+      <section className="grid figures" aria-label="Our work">
+        <div><b>{celebrations.length}</b><span className="label">Weddings in our gallery</span></div>
+        <div><b>{places.length}</b><span className="label">Places in India and abroad</span></div>
+        <div><b>{services.length}</b><span className="label">Wedding services, one team</span></div>
       </section>
 
       <section className="room recognition" aria-labelledby="words-title">
         <header className="grid section-head">
-          <h2 id="words-title">In their words</h2>
-          <p className="quiet">Shared with permission. Families are named only by their place in the wedding.</p>
+          <h2 id="words-title">Client reviews</h2>
         </header>
         <ul className="words grid">
           {words.map((w) => (
             <li key={w.by}>
-              <blockquote>{w.quote}</blockquote>
+              <blockquote>“{w.quote}”</blockquote>
               <p className="label">{w.by}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <hr className="hair" />
-
-      <section className="room grid principles" aria-labelledby="discretion-title">
-        <h2 id="discretion-title">Discretion</h2>
-        <ul>
-          {discretion.map((d) => (
-            <li key={d.name}>
-              <h3>{d.name}</h3>
-              <p className="quiet">{d.line}</p>
             </li>
           ))}
         </ul>
@@ -89,11 +59,11 @@ export default function CredentialsPage() {
         <h2 id="places-title">Where we work</h2>
         <ul>
           {places.map((p) => (
-            <li key={p.name}><span>{p.name}</span><span className="label">{p.abroad ? `Abroad · ${p.region}` : p.region}</span></li>
+            <li key={p.name}><span>{p.name}</span><span className="quiet place-note">{p.note}</span></li>
           ))}
         </ul>
         <p className="quiet places-note">
-          See the weddings themselves in the <Link className="link" href="/gallery">gallery</Link>, {celebrations.length} of them public.
+          See photos of our weddings in the <Link className="link" href="/gallery">gallery</Link>.
         </p>
       </section>
     </>

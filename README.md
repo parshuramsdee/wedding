@@ -1,6 +1,6 @@
-# Saptapadi · Wedding Atelier
+# Catapultt Weddings
 
-Next.js 16 site. The name Saptapadi is a placeholder.
+Next.js 16 site. A design pitch for the client. Company facts come from its public website and Instagram.
 
 ## Run it
 
@@ -15,19 +15,19 @@ npm run build && npm start   # production
 
 | What | File |
 | --- | --- |
-| Name, phone, WhatsApp, email, studios, film paths | `src/content/site.ts` |
+| Name, phone, WhatsApp, email, office, film paths | `src/content/site.ts` |
 | Photos (all in `public/img`) | `src/content/images.ts` |
-| Celebrations (each gets `/gallery/<slug>`) | `src/content/celebrations.ts` |
-| Palaces and places, India and abroad | `src/content/places.ts` |
-| Services, partners, quotes, press, process | `src/content/house.ts` |
-| Journal articles | `src/content/journal.ts` |
+| Weddings (each gets `/gallery/<slug>`) | `src/content/celebrations.ts` |
+| Places, India and abroad | `src/content/places.ts` |
+| Services, founder, reviews, events, steps | `src/content/house.ts` |
+| Blog articles | `src/content/journal.ts` |
 | Privacy and terms wording | `src/app/privacy`, `src/app/terms` |
 
-Search the content files for `SAMPLE` and `CLAIM`: every one marks text or a figure that must be replaced or checked before launch.
+Search `src` for `PLACEHOLDER`, `CONFIRM`, `CLIENT`, `DRAFTS` and `SAMPLE`: each marks text to check with the client, or a photo that needs permission, before launch.
 
 ## Films
 
-Put 60–90 second muted MP4 files in `public/film/` and set `site.films.hero` and `site.films.karkhana`, e.g. `'/film/hero.mp4'`. While a path is empty the photo shows instead. People who prefer reduced motion always see the photo.
+Put 60–90 second muted MP4 files in `public/film/` and set `site.films.hero` and `site.films.events`, e.g. `'/film/hero.mp4'`. While a path is empty the photo shows instead. People who prefer reduced motion always see the photo.
 
 ## Enquiries
 

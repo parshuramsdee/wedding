@@ -4,60 +4,43 @@ import { PageHead } from '@/components/PageHead'
 import { site, whatsappHref } from '@/content/site'
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: `Write, call or visit ${site.name}. ${site.contact.replyPromise}`,
+  title: 'Contact us',
+  description: `Call, WhatsApp or email ${site.name} to plan your wedding. ${site.contact.phoneDisplay}.`,
 }
 
 export default function ContactPage() {
   return (
     <>
-      <PageHead label="Contact" title="Speak with the house." lede={`${site.contact.replyPromise} Every conversation is held in confidence.`} />
+      <PageHead label="Contact us" title="Talk to us about your wedding." lede="Call us, send a WhatsApp message, or fill in the short form below." />
 
-      <section className="grid contact-lines" aria-label="Direct lines">
+      <section className="grid contact-lines" aria-label="Phone, WhatsApp, email and office">
         <div>
-          <p className="label">WhatsApp</p>
-          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">Write to us</a>
+          <p className="label">Call</p>
+          <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phoneDisplay}</a>
         </div>
         <div>
-          <p className="label">Telephone</p>
-          <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phoneDisplay}</a>
+          <p className="label">WhatsApp</p>
+          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">Send a message</a>
         </div>
         <div>
           <p className="label">Email</p>
           <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
         </div>
         <div>
-          <p className="label">Concierge hours</p>
-          <span>{site.contact.hours}</span>
+          <p className="label">Office</p>
+          <address>{site.office.address.map((l) => <span key={l}>{l}<br /></span>)}</address>
         </div>
       </section>
 
       <section className="room grid contact-form" aria-labelledby="form-title">
         <div className="cf-intro">
-          <h2 id="form-title">A private enquiry</h2>
-          <p className="quiet">Six short questions. Your name and number come first, so if you are interrupted we can still call you back.</p>
-          <p className="quiet">Writing for a principal? Choose that option on the second screen and we will speak with you, or with them, as you prefer.</p>
+          <h2 id="form-title">Tell us about your wedding</h2>
+          <p className="quiet">Six short questions. It takes about one minute.</p>
+          <p className="quiet">Not sure about the date or city yet? No problem. Choose “Not decided yet”.</p>
         </div>
         <div className="cf-form">
           <EnquiryForm inline />
         </div>
-      </section>
-
-      <hr className="hair" />
-
-      <section className="room grid studios" aria-labelledby="studios-title">
-        <h2 id="studios-title">Studios</h2>
-        <ul>
-          {site.studios.map((s) => (
-            <li key={s.city}>
-              <h3>{s.city}</h3>
-              <address>{s.address.map((l) => <span key={l}>{l}<br /></span>)}</address>
-              <a href={`tel:${s.phoneHref}`}>{s.phoneDisplay}</a>
-              <a href={`mailto:${s.email}`}>{s.email}</a>
-            </li>
-          ))}
-        </ul>
-        <p className="quiet studios-note">Studio visits are by appointment. We are just as glad to come to you.</p>
       </section>
     </>
   )

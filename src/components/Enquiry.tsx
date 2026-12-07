@@ -27,7 +27,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
   )
 }
 
-export function EnquireButton({ className = 'btn', children = 'Private enquiry' }: { className?: string; children?: React.ReactNode }) {
+export function EnquireButton({ className = 'btn', children = 'Enquire now' }: { className?: string; children?: React.ReactNode }) {
   const { open } = useContext(EnquiryContext)
   return (
     <button type="button" className={className} onClick={open} aria-haspopup="dialog">
@@ -38,7 +38,7 @@ export function EnquireButton({ className = 'btn', children = 'Private enquiry' 
 
 /* ------------------------------------------------------------------ *
  * The form: contact details first, so a half-finished form is still a lead,
- * then five qualifying questions, one per screen.
+ * then five short questions, one per screen.
  * ------------------------------------------------------------------ */
 
 type Answers = Record<string, string | boolean>
@@ -47,105 +47,105 @@ type Option = { value: string; label: string }
 type Group = { name: string; legend: string; options: Option[] }
 
 const STEPS: { key: string; question: string; groups?: Group[]; check?: { name: string; label: string } }[] = [
-  { key: 'contact', question: 'How shall we reach you?' },
+  { key: 'contact', question: 'How can we contact you?' },
   {
     key: 'who',
-    question: 'Who is enquiring?',
+    question: 'Who are you?',
     groups: [
       {
         name: 'who',
         legend: 'Choose one',
         options: [
-          { value: 'The couple', label: 'The couple' },
-          { value: 'A parent', label: 'A parent' },
-          { value: 'On behalf of a principal', label: 'On behalf of a principal' },
+          { value: 'Bride or groom', label: 'Bride or groom' },
+          { value: 'Parent', label: 'Parent' },
+          { value: 'Family or friend', label: 'Family or friend' },
         ],
       },
     ],
   },
   {
     key: 'when',
-    question: 'When?',
+    question: 'When is the wedding?',
     groups: [
       {
         name: 'when',
-        legend: 'Season',
+        legend: 'Choose one',
         options: [
-          { value: 'During 2027', label: 'During 2027' },
-          { value: 'Winter 2027 to 2028', label: 'Winter 2027 to 2028' },
-          { value: 'During 2028', label: 'During 2028' },
-          { value: '2029 or later', label: '2029 or later' },
-          { value: 'Awaiting the muhurat', label: 'We are waiting on the muhurat' },
+          { value: 'In the next 6 months', label: 'In the next 6 months' },
+          { value: 'In 6 to 12 months', label: 'In 6 to 12 months' },
+          { value: 'After 1 year', label: 'After 1 year' },
+          { value: 'Not decided yet', label: 'Not decided yet' },
         ],
       },
     ],
-    check: { name: 'flexible', label: 'Our dates are flexible' },
+    check: { name: 'flexible', label: 'Our dates can change' },
   },
   {
     key: 'where',
-    question: 'Where?',
+    question: 'Where do you want the wedding?',
     groups: [
       {
         name: 'where',
         legend: 'Choose one',
         options: [
-          { value: 'A palace in India', label: 'A palace in India' },
-          { value: 'Abroad', label: 'Abroad' },
-          { value: 'Our hometown', label: 'Our hometown' },
-          { value: 'Advise us', label: 'Advise us' },
+          { value: 'In India', label: 'In India' },
+          { value: 'Sri Lanka', label: 'Sri Lanka' },
+          { value: 'Dubai', label: 'Dubai' },
+          { value: 'Another country', label: 'Another country' },
+          { value: 'Not decided yet', label: 'Not decided yet' },
         ],
       },
     ],
   },
   {
     key: 'scale',
-    question: 'On what scale?',
+    question: 'How big is the wedding?',
     groups: [
       {
         name: 'functions',
-        legend: 'Functions',
+        legend: 'Number of functions',
         options: [
-          { value: 'Up to three', label: 'Up to three' },
-          { value: 'Four or five', label: 'Four or five' },
-          { value: 'Six or more', label: 'Six or more' },
+          { value: '1 or 2', label: '1 or 2' },
+          { value: '3 or 4', label: '3 or 4' },
+          { value: '5 or more', label: '5 or more' },
         ],
       },
       {
         name: 'guests',
-        legend: 'Guests',
+        legend: 'Number of guests',
         options: [
-          { value: 'Under 200', label: 'Under 200' },
-          { value: '200 to 500', label: '200 to 500' },
-          { value: 'Over 500', label: 'Over 500' },
+          { value: 'Less than 150', label: 'Less than 150' },
+          { value: '150 to 300', label: '150 to 300' },
+          { value: '300 to 500', label: '300 to 500' },
+          { value: 'More than 500', label: 'More than 500' },
         ],
       },
     ],
   },
   {
+    // CONFIRM: the budget ranges, with the client
     key: 'investment',
-    question: 'What investment do you have in mind?',
+    question: 'What is your budget?',
     groups: [
       {
         name: 'investment',
         legend: 'Choose one',
         options: [
-          { value: '5 to 10 crore', label: '₹5 to 10 crore' },
-          { value: '10 to 25 crore', label: '₹10 to 25 crore' },
-          { value: '25 crore and above', label: '₹25 crore and above' },
-          { value: 'In person', label: 'We prefer to discuss this in person' },
+          { value: 'Less than ₹50 lakh', label: 'Less than ₹50 lakh' },
+          { value: '₹50 lakh to ₹1 crore', label: '₹50 lakh to ₹1 crore' },
+          { value: '₹1 crore to ₹3 crore', label: '₹1 crore to ₹3 crore' },
+          { value: 'More than ₹3 crore', label: 'More than ₹3 crore' },
+          { value: 'I will discuss on a call', label: 'I will discuss on a call' },
         ],
       },
     ],
-    check: { name: 'nda', label: 'Send a mutual NDA before our first meeting' },
   },
 ]
 
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
 const CHANNELS: Option[] = [
-  { value: 'Call', label: 'A call' },
+  { value: 'Call', label: 'Phone call' },
   { value: 'WhatsApp', label: 'WhatsApp' },
   { value: 'Email', label: 'Email' },
-  { value: 'Assistant', label: 'Through my assistant' },
 ]
 
 export function EnquiryForm({ onClose, inline = false, titleId }: { onClose?: () => void; inline?: boolean; titleId?: string }) {
@@ -175,8 +175,8 @@ export function EnquiryForm({ onClose, inline = false, titleId }: { onClose?: ()
     const s = STEPS[step]
     if (s.key === 'contact') {
       if (!String(answers.name ?? '').trim()) return 'Please add your name'
-      if (!String(answers.contact ?? '').trim()) return 'Please add a number or an email'
-      if (!answers.channel) return 'Please choose how we should reach you'
+      if (!String(answers.contact ?? '').trim()) return 'Please add your phone number or email'
+      if (!answers.channel) return 'Please choose call, WhatsApp or email'
       return ''
     }
     const gaps = (s.groups ?? []).filter((g) => !answers[g.name])
@@ -230,8 +230,8 @@ export function EnquiryForm({ onClose, inline = false, titleId }: { onClose?: ()
   return (
     <form className={`enquiry ${inline ? 'inline' : ''}`} onSubmit={submit} noValidate>
       <div className="enquiry-bar">
-        <span className="label" id={titleId}>Private enquiry</span>
-        {!done && <span className="label" aria-live="polite">{ROMAN[step]} of VI</span>}
+        <span className="label" id={titleId}>Wedding enquiry</span>
+        {!done && <span className="label" aria-live="polite">Question {step + 1} of {STEPS.length}</span>}
         {!inline && (
           <button type="button" className="label" onClick={() => { onClose?.(); if (done) reset() }}>
             Close
@@ -243,8 +243,8 @@ export function EnquiryForm({ onClose, inline = false, titleId }: { onClose?: ()
         <div className="enquiry-step">
           {done ? (
             <>
-              <h2 ref={headingRef} tabIndex={-1}>Thank you. A partner of the house will be in touch within one working day.</h2>
-              <p className="quiet">If it cannot wait, write to us on <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp</a> or call {site.contact.phoneDisplay}.</p>
+              <h2 ref={headingRef} tabIndex={-1}>Thank you! We have your details and will contact you soon.</h2>
+              <p className="quiet">Want to talk now? Message us on <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp</a> or call {site.contact.phoneDisplay}.</p>
             </>
           ) : (
             <>
@@ -258,12 +258,12 @@ export function EnquiryForm({ onClose, inline = false, titleId }: { onClose?: ()
                       <input id={`${uid}-name`} name="name" type="text" autoComplete="name" value={String(answers.name ?? '')} onChange={(e) => set('name', e.target.value)} />
                     </div>
                     <div className="field">
-                      <label className="label" htmlFor={`${uid}-contact`}>Number or email</label>
+                      <label className="label" htmlFor={`${uid}-contact`}>Phone number or email</label>
                       <input id={`${uid}-contact`} name="contact" type="text" autoComplete="off" value={String(answers.contact ?? '')} onChange={(e) => set('contact', e.target.value)} />
                     </div>
                   </div>
                   <fieldset className="group">
-                    <legend className="label">Preferred channel</legend>
+                    <legend className="label">How should we contact you?</legend>
                     {CHANNELS.map((o) => (
                       <label className="opt" key={o.value}>
                         <input type="radio" name={`${uid}-channel`} id={`${uid}-channel-${o.value}`} value={o.value} checked={answers.channel === o.value} onChange={() => set('channel', o.value)} />
@@ -310,7 +310,7 @@ export function EnquiryForm({ onClose, inline = false, titleId }: { onClose?: ()
         {step > 0 && !done ? (
           <button type="button" className="label" onClick={() => { setError(''); setStep(step - 1) }}>Back</button>
         ) : (
-          <a className="label" href={whatsappHref()} target="_blank" rel="noopener noreferrer">Or write on WhatsApp</a>
+          <a className="label" href={whatsappHref()} target="_blank" rel="noopener noreferrer">Or WhatsApp us</a>
         )}
         <p className="err" role="alert">{error}</p>
         {done ? (
@@ -321,7 +321,7 @@ export function EnquiryForm({ onClose, inline = false, titleId }: { onClose?: ()
           )
         ) : (
           <button type="submit" className="btn" disabled={sending}>
-            {sending ? 'Sending' : step === STEPS.length - 1 ? 'Send enquiry' : 'Continue'}
+            {sending ? 'Sending' : step === STEPS.length - 1 ? 'Send enquiry' : 'Next'}
           </button>
         )}
       </div>

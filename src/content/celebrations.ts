@@ -1,95 +1,116 @@
 import { photos, type Photo } from './images'
 
 /**
- * SAMPLE: three invented weddings that show how a story page is laid out.
- * Replace with real celebrations, shown only with each family's written consent.
- * Titles never name the family.
+ * Real weddings by the client, from its own Instagram posts (venue, style and length
+ * as posted). Couples are not named here: add names only with the couple's permission.
  */
-
-export type Chapter = { name: string; note: string; images: Photo[] }
 
 export type Celebration = {
   slug: string
   title: string
   place: string
   venue: string
-  year: number
-  guests: number
-  days: number
+  style: string
+  length?: string
   cover: Photo
   shape: 'arch' | 'wide'
   summary: string
   account: string[]
-  chapters: Chapter[]
-  film?: string
-  credits: { role: string; name: string }[]
+  images: Photo[]
 }
 
 export const celebrations: Celebration[] = [
   {
-    slug: 'a-morning-in-the-foothills',
-    title: 'A Morning in the Foothills, Pheras in the Mist',
-    place: 'The Doon Valley',
-    venue: 'A private estate',
-    year: 2025,
-    guests: 380,
-    days: 3,
-    cover: photos.mandapDay,
+    slug: 'red-and-ivory-wedding-jaipur',
+    title: 'A royal red and ivory wedding in Jaipur',
+    place: 'Jaipur, Rajasthan',
+    venue: 'Taj Amer, Jaipur',
+    style: 'Red, ivory and gold',
+    length: '3 days',
+    cover: photos.tajAmer,
     shape: 'arch',
-    summary: 'A mandap of brass and rajnigandha, raised on a lawn the family has owned for four generations.',
+    summary: 'A golden mandap with red roses and white flower strings, for a three-day wedding at Taj Amer.',
     account: [
-      'The family wanted the pheras at home, on the lawn where the grandparents had married. The lawn sits on a slope, faces the hills and floods with mist until nine in the morning.',
-      'We levelled a platform for the mandap over two weeks, built a brass dome light enough to stand without guy ropes, and timed the ceremony for the hour the mist lifts. Three hundred and eighty guests were seated in clear chairs so that nothing stood between them and the hills.',
+      'The couple kept the other functions simple, so that the wedding day would be the highlight of the three days.',
+      'We did the planning and the décor: a carved golden mandap, red and ivory flowers, and white flower strings hanging over the couple.',
     ],
-    chapters: [
-      { name: 'Mehendi', note: 'Marigold and jasmine strung through the old orchard, one string for every guest.', images: [photos.garlands, photos.couple] },
-      { name: 'Sangeet', note: 'Lamps placed by hand along the terrace walls and lit in the last hour of light.', images: [photos.diyas] },
-      { name: 'Pheras', note: 'The brass mandap at the hour the mist lifted, 9.14 am.', images: [photos.mandapDay, photos.sherwani] },
-    ],
-    credits: [],
+    images: [],
   },
   {
-    slug: 'a-marwari-union',
-    title: 'A Marwari Union, Five Days in Ivory',
-    place: 'Jodhpur',
-    venue: 'A palace and its gardens',
-    year: 2025,
-    guests: 620,
-    days: 5,
-    cover: photos.canopy,
+    slug: 'sacred-fire-wedding-colombo',
+    title: 'A wedding by the sea in Colombo',
+    place: 'Colombo, Sri Lanka',
+    venue: 'Cinnamon Life, City of Dreams',
+    style: 'Saffron, marigold and gold',
+    cover: photos.colombo,
     shape: 'wide',
-    summary: 'Block-printed canopies cut for one evening. Forty chandeliers, wired the same morning.',
+    summary: 'An open-air mandap covered in marigold, with a theme based on Agni, the sacred fire.',
     account: [
-      'Five days, six functions and six hundred and twenty guests, a third of them flying in from abroad. The family asked for one colour across the week, ivory, and for nothing to look rented.',
-      'Every canopy was block-printed in Bagru for this wedding and cut to the garden. The chandeliers were hung and wired on the morning of the reception, after the lunch tables had cleared.',
+      'This wedding was planned under the open sky, next to the ocean. The theme was Agni, the sacred fire of the pheras.',
+      'We used the colours of fire: saffron, marigold and gold. Flowers hung from the mandap, with candles and natural materials all around.',
     ],
-    chapters: [
-      { name: 'Haldi', note: 'A courtyard morning in the shade of the zenana walls.', images: [photos.jodhpur] },
-      { name: 'Baraat', note: 'The groom arrived beneath the painted gateway as the drums began.', images: [photos.amber] },
-      { name: 'Reception', note: 'Dinner for six hundred under printed canopies and forty chandeliers.', images: [photos.canopy, photos.mandapDusk] },
-    ],
-    credits: [],
+    images: [photos.colomboSeating, photos.colomboNight, photos.colomboDetail],
   },
   {
-    slug: 'a-garden-mehendi',
-    title: 'A Garden Mehendi, Jasmine by the Thousand',
-    place: 'New Delhi',
-    venue: 'A family farmhouse',
-    year: 2024,
-    guests: 240,
-    days: 2,
-    cover: photos.couple,
+    slug: 'beach-wedding-kalutara',
+    title: 'A sunset beach wedding in Sri Lanka',
+    place: 'Kalutara, Sri Lanka',
+    venue: 'Anantara Kalutara Resort',
+    style: 'Orange and warm wood',
+    cover: photos.archWalk,
     shape: 'arch',
-    summary: 'Nine hundred strings, tied by hand between sunrise and the first guest.',
+    summary: 'Orange arches, white flowers and golden lights, for a small evening wedding by the beach.',
     account: [
-      'A small wedding by the family’s measure, kept to two days and the people who would be at the house in any case.',
-      'The mehendi was set under the old trees with nine hundred strings of jasmine, tied on site from five in the morning so that every flower was fresh when the first guest arrived.',
+      'A small and warm wedding, with the ocean behind it and golden light in the evening.',
+      'Guests walked in through a row of orange arches, with white flowers on the sides and lights below.',
     ],
-    chapters: [
-      { name: 'Mehendi', note: 'Nine hundred strings of jasmine, hung at three heights.', images: [photos.couple, photos.garlands] },
-      { name: 'Pheras', note: 'An evening ceremony beneath the lit tree.', images: [photos.mandapDusk] },
+    images: [],
+  },
+  {
+    slug: 'three-day-wedding-nandi-hills',
+    title: 'A three-day wedding near Nandi Hills',
+    place: 'Bengaluru, Karnataka',
+    venue: 'JW Marriott Golfshire, Bengaluru',
+    style: 'White and pink flowers',
+    length: '3 days',
+    cover: photos.nandiHills,
+    shape: 'arch',
+    summary: 'A mandap under a roof of white flowers, for three days of dancing, laughter and family.',
+    account: [
+      'A three-day family wedding at the foot of Nandi Hills.',
+      'We did the planning and the décor. The mandap had a full roof of white flowers, with pink and red flowers on the sides.',
     ],
-    credits: [],
+    images: [],
+  },
+  {
+    slug: 'two-cultures-wedding-jaipur',
+    title: 'Two cultures, one wedding in Jaipur',
+    place: 'Jaipur, Rajasthan',
+    venue: 'Le Méridien, Jaipur',
+    style: 'Cream and pink flowers',
+    cover: photos.flowerTree,
+    shape: 'arch',
+    summary: 'A flower tree with long strings of cream flowers, for a wedding that joined two cultures.',
+    account: [
+      'This wedding brought together two families from two cultures.',
+      'We did the planning and the décor. A tall flower tree stood in the middle, with hundreds of flowers hanging from its branches.',
+    ],
+    images: [],
+  },
+  {
+    slug: 'ivory-and-gold-wedding-kalutara',
+    title: 'An ivory and gold wedding in Sri Lanka',
+    place: 'Kalutara, Sri Lanka',
+    venue: 'Anantara Kalutara Resort',
+    style: 'Ivory and gold',
+    cover: photos.lilies,
+    shape: 'arch',
+    summary: 'White lilies and roses by the Indian Ocean, for a couple from two different traditions.',
+    account: [
+      'A destination wedding on the beach, with the traditions of both families.',
+      'We did the planning and the décor, in ivory and gold, with fresh white flowers.',
+    ],
+    images: [],
   },
 ]
 

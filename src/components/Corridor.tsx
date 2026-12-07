@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { Photo } from './Photo'
 import type { Place } from '@/content/places'
 
-/** The palaces row: a sideways corridor that snaps card by card, with buttons and arrow keys. */
+/** The places row: a sideways corridor that snaps card by card, with buttons and arrow keys. */
 export function Corridor({ places }: { places: Place[] }) {
   const ref = useRef<HTMLUListElement>(null)
 
@@ -27,7 +27,7 @@ export function Corridor({ places }: { places: Place[] }) {
         ref={ref}
         className="corridor"
         tabIndex={0}
-        aria-label="Palaces and places, scroll sideways"
+        aria-label="Wedding places, scroll sideways"
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') { e.preventDefault(); walk(1) }
           if (e.key === 'ArrowLeft') { e.preventDefault(); walk(-1) }
@@ -36,9 +36,9 @@ export function Corridor({ places }: { places: Place[] }) {
         {places.map((pl) => (
           <li key={pl.name}>
             <Photo photo={pl.photo} sizes="(max-width: 820px) 72vw, 30vw" className="corridor-photo" />
-            <p className="label">{pl.abroad ? `Abroad · ${pl.region}` : pl.region}</p>
+            <p className="label">{pl.region}</p>
             <h3>{pl.name}</h3>
-            <p className="quiet">{pl.moment}</p>
+            <p className="quiet">{pl.note}</p>
           </li>
         ))}
       </ul>

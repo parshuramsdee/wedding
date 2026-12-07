@@ -7,18 +7,16 @@ import { nav, site, whatsappHref } from '@/content/site'
 import { EnquireButton } from './Enquiry'
 import { Seal } from './Seal'
 
-/** The top bar: brand, pages, direct lines and the private enquiry. Hides on the way down, returns on the way up. */
+/** The top bar: brand, pages, direct lines and the enquiry button. Hides on the way down, returns on the way up. */
 export function Nav() {
   const pathname = usePathname()
   const [away, setAway] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const menu = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     let last = window.scrollY
     function onScroll() {
       const y = window.scrollY
-      setScrolled(y > 8)
       setAway(y > last && y > 240)
       last = y
     }
@@ -35,7 +33,7 @@ export function Nav() {
 
   return (
     <>
-      <header className={`nav ${away ? 'away' : ''} ${scrolled ? 'scrolled' : ''}`}>
+      <header className={`nav ${away ? 'away' : ''}`}>
         <Link className="brand" href="/" aria-label={`${site.name}, home`}>
           <Seal className="brand-seal" />
           <span className="brand-name">{site.name}</span>
@@ -56,7 +54,7 @@ export function Nav() {
         <div className="nav-actions">
           <a className="nav-line" href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a className="nav-line nav-call" href={`tel:${site.contact.phoneHref}`}>Call</a>
-          <EnquireButton className="nav-enquire">Private enquiry</EnquireButton>
+          <EnquireButton className="nav-enquire">Enquire now</EnquireButton>
           <button type="button" className="nav-menu" onClick={() => menu.current?.showModal()} aria-haspopup="dialog">
             Menu
           </button>

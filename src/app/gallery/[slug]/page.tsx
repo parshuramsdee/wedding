@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { EnquireButton } from '@/components/Enquiry'
-import { Film } from '@/components/Film'
-import { Photo } from '@/components/Photo'
+import { ArchPhoto, Photo } from '@/components/Photo'
 import { celebrations, getCelebration } from '@/content/celebrations'
 
 export function generateStaticParams() {
@@ -21,7 +21,31 @@ export async function generateMetadata({ params }: PageProps<'/gallery/[slug]'>)
   }
 }
 
-export default async function CelebrationPage({ params }: PageProps<'/gallery/[slug]'>) {
+// The slug is read inside Suspense so that every wedding link shares one prefetched page shell.
+export default function CelebrationPage({ params }: PageProps<'/gallery/[slug]'>) {
+  return (
+    <article className="celebration">
+      <Suspense fallback={<Opening />}>
+        <Celebration params={params} />
+      </Suspense>
+    </article>
+  )
+}
+
+/** The shape of the page, shown at once on click while the wedding itself arrives. */
+function Opening() {
+  return (
+    <header className="cel-head grid">
+      <div className="cel-text">
+        <p className="label"><Link href="/gallery">Gallery</Link></p>
+        <p className="opening-title" role="status">Opening…</p>
+      </div>
+      <div className="cel-arch arch"><div className="photo" /></div>
+    </header>
+  )
+}
+
+async function Celebration({ params }: Pick<PageProps<'/gallery/[slug]'>, 'params'>) {
   const { slug } = await params
   const c = getCelebration(slug)
   if (!c) notFound()
@@ -30,61 +54,34 @@ export default async function CelebrationPage({ params }: PageProps<'/gallery/[s
   const next = celebrations[(index + 1) % celebrations.length]
 
   return (
-    <article className="celebration">
+    <>
       <header className="cel-head grid">
-        <p className="label"><Link href="/gallery">Gallery</Link> · {c.place}</p>
-        <h1>{c.title}</h1>
-        <dl className="cel-facts">
-          <div><dt className="label">Place</dt><dd>{c.place}</dd></div>
-          <div><dt className="label">Setting</dt><dd>{c.venue}</dd></div>
-          <div><dt className="label">Year</dt><dd>{c.year}</dd></div>
-          <div><dt className="label">Guests</dt><dd>{c.guests}</dd></div>
-          <div><dt className="label">Days</dt><dd>{c.days}</dd></div>
-        </dl>
+        <div className="cel-text">
+          <p className="label"><Link href="/gallery">Gallery</Link> · {c.place}</p>
+          <h1>{c.title}</h1>
+          {c.account.map((p) => <p key={p.slice(0, 24)} className="cel-account">{p}</p>)}
+          <dl className="cel-facts">
+            <div><dt className="label">Venue</dt><dd>{c.venue}</dd></div>
+            <div><dt className="label">Colours</dt><dd>{c.style}</dd></div>
+            {c.length && <div><dt className="label">Length</dt><dd>{c.length}</dd></div>}
+          </dl>
+        </div>
+        <ArchPhoto photo={c.cover} sizes="(max-width: 820px) 86vw, 36vw" className="cel-arch" priority reveal={false} />
       </header>
 
-      <div className="photo cel-cover">
-        <Film src={c.film} poster={c.cover} sizes="100vw" label={`A film of ${c.title}`} priority />
-      </div>
-
-      <section className="room grid cel-account" aria-label="What was built">
-        <p className="label">What we built</p>
-        <div className="prose-narrow">
-          {c.account.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-        </div>
-      </section>
-
-      {c.chapters.map((ch, i) => (
-        <section key={ch.name} className="chapter grid" aria-labelledby={`ch-${i}`}>
-          <div className="chapter-head">
-            <p className="chapter-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-            <h2 id={`ch-${i}`}>{ch.name}</h2>
-            <p className="quiet">{ch.note}</p>
-          </div>
-          <div className={`chapter-images n${Math.min(ch.images.length, 2)}`}>
-            {ch.images.map((img) => (
-              <Photo key={img.src} photo={img} sizes="(max-width: 820px) 86vw, 32vw" reveal />
-            ))}
-          </div>
-        </section>
-      ))}
-
-      {c.credits.length > 0 && (
-        <section className="room grid cel-credits" aria-labelledby="credits-title">
-          <h2 id="credits-title" className="label">With</h2>
-          <dl>
-            {c.credits.map((cr) => (
-              <div key={cr.role}><dt className="label">{cr.role}</dt><dd>{cr.name}</dd></div>
-            ))}
-          </dl>
+      {c.images.length > 0 && (
+        <section className="cel-images" aria-label="More photos">
+          {c.images.map((img) => (
+            <Photo key={img.src} photo={img} sizes="(max-width: 820px) 86vw, 58vw" reveal />
+          ))}
         </section>
       )}
 
-      <nav className="room grid cel-next" aria-label="Next celebration">
-        <p className="label">Next celebration</p>
+      <nav className="room grid cel-next" aria-label="Next wedding">
+        <p className="label">Next wedding</p>
         <Link href={`/gallery/${next.slug}`}>{next.title}</Link>
-        <div><EnquireButton className="link">Begin your own</EnquireButton></div>
+        <div><EnquireButton className="btn">Plan my wedding</EnquireButton></div>
       </nav>
-    </article>
+    </>
   )
 }

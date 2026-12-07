@@ -1,136 +1,82 @@
 import { photos } from './images'
 
 /**
- * The house: what it handles, how it works, who leads it and what families say.
- * Lines marked CLAIM must be checked as true before launch. Lines marked SAMPLE are
- * placeholders.
+ * What the company does, how it works, who leads it and what clients say.
+ * Service names, founder details, event types and reviews come from the client's website.
+ * Lines marked CONFIRM are our wording of how the work is done, to be checked with the client.
  */
 
-export const manifesto =
-  'We make weddings for families who measure celebrations in generations, not guest counts. In palaces that have hosted kings, and in places that have never hosted anyone at all.'
+export const intro =
+  'We are wedding planners from Delhi. We plan Indian weddings in India, Sri Lanka and Dubai, and we take care of everything, so your family can enjoy every function.'
 
+// CONFIRM: the descriptions. The service names are the client's own.
 export const services = [
-  {
-    slug: 'design',
-    name: 'Design and décor',
-    line: 'Mandaps, florals, light and stationery, drawn as one story for every function.',
-    detail: [
-      'Each wedding begins as a design book: a palette, a flower and a material for every function, from the haldi to the reception. We build the key pieces at full scale before you approve them.',
-      'Mandaps are drawn and raised by our own carpenters, and flowers are strung on site the morning they are hung.', // CLAIM
-    ],
-  },
-  {
-    slug: 'food',
-    name: 'Food',
-    line: 'Menus by region and by function, tasted with the family before they are fixed.',
-    detail: [
-      'We work with the palace kitchens and with caterers we have cooked beside for years. Every menu is tasted by the family, and every dietary need on the guest list is known to the kitchen before the first meal.',
-    ],
-  },
-  {
-    slug: 'hospitality',
-    name: 'Guest hospitality',
-    line: 'A desk that knows each guest by name, from invitation to departure.',
-    detail: [
-      'Invitations, RSVPs, rooms and welcome hampers are kept in one guest ledger. A hospitality desk at every hotel answers to the same partner, so no guest has to explain themselves twice.',
-    ],
-  },
-  {
-    slug: 'travel',
-    name: 'Travel and logistics',
-    line: 'Flights, charters, cars and timings, planned around the muhurat.',
-    detail: [
-      'Scheduled and charter flights, airport arrivals, convoys between venues and the timing of every transfer, planned backwards from the muhurat so that nothing waits on a car.',
-    ],
-  },
-  {
-    slug: 'entertainment',
-    name: 'Entertainment',
-    line: 'Musicians, performers and the sangeet, rehearsed with the family.',
-    detail: [
-      'From a single sarangi at breakfast to a full sangeet production, we book, brief and rehearse every performer, and choreograph the family’s own performances if they wish.',
-    ],
-  },
-  {
-    slug: 'security',
-    name: 'Security and privacy',
-    line: 'Guest lists, photography rules and NDAs, held as closely as you need.',
-    detail: [
-      'We offer a mutual NDA before the first meeting. Guest access, photography and social media rules are agreed with the family and briefed to every vendor and member of staff.',
-    ],
-  },
+  { slug: 'planning', name: 'Wedding planning', line: 'We plan the full wedding and manage every function on the day.', detail: 'From the first meeting to the vidaai, our team makes the plan, keeps the timings and runs each function.' },
+  { slug: 'decor', name: 'Décor and themes', line: 'Mandap, flowers, lights and a theme for each function.', detail: 'Tell us the colours and style you like. We design the look for your haldi, mehndi, sangeet, wedding and reception.' },
+  { slug: 'venue', name: 'Venue', line: 'We help you find the right hotel, resort or lawn, and manage it.', detail: 'We suggest venues that suit your city, guest count and budget, then work with the venue team until the wedding is over.' },
+  { slug: 'guests', name: 'Guest management', line: 'Invitations, rooms, welcome and help for every guest.', detail: 'We keep the guest list, room list and arrival details in order, so your family does not have to answer every call.' },
+  { slug: 'travel', name: 'Travel and logistics', line: 'Pick-up, drop and transport for your guests and your things.', detail: 'We plan airport pick-ups, cars and buses, and make sure everything reaches the venue on time.' },
+  { slug: 'catering', name: 'Food and catering', line: 'Menus for every function, to suit your family’s taste.', detail: 'We help you choose the caterer and the menu for each meal, from haldi breakfast to the reception dinner.' },
+  { slug: 'entertainment', name: 'Entertainment', line: 'Singers, bands, DJs and anchors for your sangeet and more.', detail: 'We book the artists and manage the stage, sound and timings for each performance.' },
+  { slug: 'photography', name: 'Photography and video', line: 'Photographers and film-makers for every function.', detail: 'We arrange the photo and video team and share the function plan with them, so no important moment is missed.' },
+  { slug: 'beauty', name: 'Makeup and mehndi', line: 'Makeup, salon services and mehndi artists for the bride and family.', detail: 'We arrange makeup artists, salon treatments and mehndi artists at your venue.' },
+  { slug: 'budget', name: 'Budget and vendors', line: 'One clear budget, and one team to handle all the vendors.', detail: 'We plan the wedding to your budget and speak to every vendor for you. We believe in full transparency.' },
 ] as const
 
-export const atelier = [
-  {
-    photo: photos.sherwani,
-    label: 'Couture and styling',
-    title: 'Fittings, jewellery and the hour the safa is tied',
-    line: 'Each look for each function, planned with your couturier and kept by one stylist.',
-  },
+export const looks = [
   {
     photo: photos.garlands,
-    label: 'Décor looks',
-    title: 'A palette, a flower and a material for every function',
-    line: 'Drawn as one story from haldi to reception, then built at full scale before you approve it.',
+    label: 'Décor and themes',
+    title: 'Flowers, lights and colours for every function',
+    line: 'A bright haldi, a lively sangeet, a grand mandap. Each function gets its own look.',
+  },
+  {
+    photo: photos.mehndi,
+    label: 'Makeup and mehndi',
+    title: 'Mehndi and makeup artists for the bride and family',
+    line: 'We arrange the artists at your venue, so nobody has to travel.',
   },
 ] as const
 
-export const crafts = [
-  { name: 'Flowers', line: 'Rajnigandha and marigold, strung on site the morning they are hung.' }, // CLAIM
-  { name: 'Structure', line: 'Mandaps drawn, carved and raised by our own carpenters.' }, // CLAIM
-  { name: 'Light', line: 'Every lamp is placed by hand and lit by hand, in the last hour before the gates open.' }, // CLAIM
+// From the client's website, under MICE.
+export const events = [
+  { name: 'Conferences', line: 'Conferences, seminars and meetings, with hotels, travel and stage.' },
+  { name: 'Dealer meets and award nights', line: 'Dealer meets, award functions, family days and incentive tours.' },
+  { name: 'Launches and exhibitions', line: 'Product launches, exhibitions and road shows.' },
 ] as const
 
+// CONFIRM: the four steps.
 export const process = [
-  { n: 'I', name: 'The Audience', line: 'A first private meeting with the family, at your home or ours.' },
-  { n: 'II', name: 'The Vision', line: 'The concept, the palace and the design language, presented as one book.' },
-  { n: 'III', name: 'The Atelier', line: 'Production, looks and the journey of every guest, from invitation to departure.' },
-  { n: 'IV', name: 'The Days', line: 'The wedding itself, run from a single sheet by the partner you met first.' },
+  { n: '1', name: 'We talk', line: 'Tell us your dates, city, number of guests and budget.' },
+  { n: '2', name: 'We plan', line: 'We share venue options, décor ideas and a clear budget.' },
+  { n: '3', name: 'We prepare', line: 'We book the vendors and plan guest travel, food and every function.' },
+  { n: '4', name: 'You celebrate', line: 'Our team is at the venue and manages everything. You enjoy your wedding.' },
 ] as const
 
-// SAMPLE: invented partners. Replace names, roles, lines and add portraits
-// (public/img/team/<slug>.jpg, then set the photo field).
-export const partners = [
-  {
-    slug: 'meera-rathore',
-    name: 'Meera Rathore',
-    role: 'Founder and creative director',
-    line: 'Draws every wedding before a single flower is ordered.',
-    bio: 'Meera founded the house after a decade designing for palace hotels in Rajasthan. She leads the design of every wedding and meets each family first.',
-    photo: null as string | null,
-  },
-  {
-    slug: 'arjun-sethi',
-    name: 'Arjun Sethi',
-    role: 'Partner, production',
-    line: 'Has never let a mandap go up later than the run sheet says.',
-    bio: 'Arjun runs the karkhana: the carpenters, florists and lighting crews who build each wedding on site.',
-    photo: null as string | null,
-  },
-  {
-    slug: 'naina-kapoor',
-    name: 'Naina Kapoor',
-    role: 'Partner, hospitality',
-    line: 'Knows every guest by name before they land.',
-    bio: 'Naina leads guest hospitality, travel and the guest ledger, from the first invitation to the last departure.',
-    photo: null as string | null,
-  },
-  {
-    slug: 'kabir-malhotra',
-    name: 'Kabir Malhotra',
-    role: 'Partner, families',
-    line: 'The one number a family needs, from first call to vidaai.',
-    bio: 'Kabir is the lead partner for families planning abroad, and the house’s link with palaces and hotels outside India.',
-    photo: null as string | null,
-  },
-]
+// From the client's About page, in simpler words.
+export const values = [
+  { name: 'Made for your family', line: 'We plan each wedding around your needs, your traditions and your budget.' },
+  { name: 'Full transparency', line: 'We are honest and open in all our dealings with you.' },
+  { name: 'Good prices', line: 'We have strong relationships with our vendors, so you get good service at a fair price.' },
+  { name: 'Everything in one place', line: 'Venue, décor, food, travel and entertainment, all handled by one team.' },
+] as const
 
-// SAMPLE: replace with real words, used with the family's permission.
+// PLACEHOLDER: no real name, photo or career details until the founder approves the site.
+// Then set name, bio and photo (put the file in public/img, for example '/img/founder.jpg').
+export const founder = {
+  name: 'Founder’s name',
+  role: 'Founder',
+  line: 'A short line about the founder will come here.',
+  bio: ['Our founder and team design and manage each wedding, with a close eye on every detail, from the flowers and fabrics to the final setup.'],
+  photo: null as string | null,
+}
+
+// Short extracts, word for word, from reviews on the client's website. Names are left out until the client approves.
+// CONFIRM: the first review is joined to another one there, so the family's name is not clear.
 export const words = [
-  { quote: 'They never once asked us to decide the same thing twice.', by: 'Mother of the bride, Mumbai' },
-  { quote: 'Four hundred guests, five days, and my father only had to cry at the vidaai.', by: 'The bride, Udaipur' },
-  { quote: 'Our assistant had one phone number for the whole week, and it was always answered.', by: 'Father of the groom, London' },
+  { quote: 'They provided us the best services for our family’s first destination wedding in Jaipur.', by: 'Wedding family, Jaipur' },
+  { quote: 'We thank Catapultt for making this residential conference a success.', by: 'Company client, New Delhi' },
+  { quote: 'Service, food, room, entertainment and activities were all very nice. We really didn’t want to leave.', by: 'Guest, three-day conference' },
 ] as const
 
 // Add genuine press mentions only. The section is hidden while this list is empty.

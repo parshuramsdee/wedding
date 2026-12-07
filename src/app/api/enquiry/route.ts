@@ -13,7 +13,7 @@ const ALLOWED: Record<(typeof STEPS)[number], string[]> = {
   when: ['when', 'flexible'],
   where: ['where'],
   scale: ['functions', 'guests'],
-  investment: ['investment', 'nda'],
+  investment: ['investment'],
 }
 const ID = /^[0-9a-f-]{36}$/
 

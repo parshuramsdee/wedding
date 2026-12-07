@@ -16,12 +16,12 @@ const hindi = Tiro_Devanagari_Hindi({ subsets: ['devanagari'], weight: '400', va
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} ${site.descriptor}`, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · Indian wedding planners`, template: `%s · ${site.name}` },
   description: site.description,
   openGraph: {
     type: 'website',
-    siteName: `${site.name} ${site.descriptor}`,
-    title: `${site.name} ${site.descriptor}`,
+    siteName: site.name,
+    title: `${site.name} · Indian wedding planners`,
     description: site.description,
     locale: 'en_IN',
   },
