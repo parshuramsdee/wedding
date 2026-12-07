@@ -1,0 +1,77 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+
+/**
+ * Where enquiries go. Each enquiry is saved as one JSON file in data/enquiries/
+ * (fine for a single server) and, when ENQUIRY_WEBHOOK_URL is set, forwarded there
+ * after every step, so the house's CRM, email automation or a Slack channel sees a
+ * lead as soon as the first screen is sent.
+ *
+ * On hosts with a read-only filesystem (Vercel, Netlify) the file write is skipped and
+ * the webhook is the only destination, so set ENQUIRY_WEBHOOK_URL there.
+ */
+
+export type EnquiryRecord = {
+  id: string
+  createdAt: string
+  updatedAt: string
+  complete: boolean
+  steps: string[]
+  fields: Record<string, string | boolean>
+}
+
+const DIR = path.join(process.cwd(), 'data', 'enquiries')
+
+async function read(id: string): Promise<EnquiryRecord | null> {
+  try {
+    return JSON.parse(await readFile(path.join(DIR, `${id}.json`), 'utf8')) as EnquiryRecord
+  } catch {
+    return null
+  }
+}
+
+export async function saveEnquiry(
+  id: string,
+  step: string,
+  fields: Record<string, string | boolean>,
+  complete: boolean,
+  nowIso: string,
+): Promise<EnquiryRecord> {
+  const existing = await read(id)
+  const record: EnquiryRecord = {
+    id,
+    createdAt: existing?.createdAt ?? nowIso,
+    updatedAt: nowIso,
+    complete: complete || Boolean(existing?.complete),
+    steps: [...new Set([...(existing?.steps ?? []), step])],
+    fields: { ...(existing?.fields ?? {}), ...fields },
+  }
+
+  let stored = false
+  try {
+    await mkdir(DIR, { recursive: true })
+    await writeFile(path.join(DIR, `${id}.json`), JSON.stringify(record, null, 2))
+    stored = true
+  } catch (err) {
+    console.warn('[enquiry] could not write to disk:', (err as Error).message)
+  }
+
+  const hook = process.env.ENQUIRY_WEBHOOK_URL
+  if (hook) {
+    try {
+      const res = await fetch(hook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: complete ? 'enquiry.complete' : 'enquiry.step', step, enquiry: record }),
+        signal: AbortSignal.timeout(8000),
+      })
+      if (!res.ok) throw new Error(`webhook answered ${res.status}`)
+      stored = true
+    } catch (err) {
+      console.warn('[enquiry] webhook failed:', (err as Error).message)
+    }
+  }
+
+  if (!stored) throw new Error('The enquiry could not be stored anywhere')
+  return record
+}

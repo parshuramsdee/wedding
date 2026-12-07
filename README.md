@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Saptapadi · Wedding Atelier
 
-## Getting Started
+Next.js 16 site. The name Saptapadi is a placeholder.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then set ARCHIVE_SECRET (openssl rand -base64 48)
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Name, phone, WhatsApp, email, studios, film paths | `src/content/site.ts` |
+| Photos (all in `public/img`) | `src/content/images.ts` |
+| Celebrations (each gets `/gallery/<slug>`) | `src/content/celebrations.ts` |
+| Palaces and places, India and abroad | `src/content/places.ts` |
+| Services, partners, quotes, press, process | `src/content/house.ts` |
+| Journal articles | `src/content/journal.ts` |
+| Privacy and terms wording | `src/app/privacy`, `src/app/terms` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Search the content files for `SAMPLE` and `CLAIM`: every one marks text or a figure that must be replaced or checked before launch.
 
-## Learn More
+## Films
 
-To learn more about Next.js, take a look at the following resources:
+Put 60–90 second muted MP4 files in `public/film/` and set `site.films.hero` and `site.films.karkhana`, e.g. `'/film/hero.mp4'`. While a path is empty the photo shows instead. People who prefer reduced motion always see the photo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Enquiries
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every screen of the enquiry form is sent to `/api/enquiry` as soon as it is answered, so a family that stops after their name and number is still a lead.
 
-## Deploy on Vercel
+- Locally, each lead is a JSON file in `data/enquiries/` (ignored by git).
+- If `ENQUIRY_WEBHOOK_URL` is set, each screen is also POSTed there as JSON (Zapier, Make, Google Apps Script, a CRM).
+- **On Vercel or any read-only host the webhook is required**, because files cannot be written there.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Private archive
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run archive:link -- --family "Mehta" --days 14
+```
+
+This prints a signed link to `/archive` that opens only for that family and stops working after the given days (1–90). It needs `ARCHIVE_SECRET` and `NEXT_PUBLIC_SITE_URL`. Changing the secret closes every link already sent.
