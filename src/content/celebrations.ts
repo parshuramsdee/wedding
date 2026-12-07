@@ -1,8 +1,8 @@
 import { photos, type Photo } from './images'
 
 /**
- * Real weddings by the client, from its own Instagram posts (venue, style and length
- * as posted). Couples are not named here: add names only with the couple's permission.
+ * PLACEHOLDER stories that describe only the décor in each photo. Add the real venue,
+ * story and couple once the client and the couple agree.
  */
 
 export type Celebration = {
@@ -11,7 +11,6 @@ export type Celebration = {
   place: string
   venue: string
   style: string
-  length?: string
   cover: Photo
   shape: 'arch' | 'wide'
   summary: string
@@ -24,30 +23,29 @@ export const celebrations: Celebration[] = [
     slug: 'red-and-ivory-wedding-jaipur',
     title: 'A royal red and ivory wedding in Jaipur',
     place: 'Jaipur, Rajasthan',
-    venue: 'Taj Amer, Jaipur',
+    venue: 'A palace-style hotel, Jaipur',
     style: 'Red, ivory and gold',
-    length: '3 days',
-    cover: photos.tajAmer,
+    cover: photos.redIvory,
     shape: 'arch',
-    summary: 'A golden mandap with red roses and white flower strings, for a three-day wedding at Taj Amer.',
+    summary: 'A golden mandap with red roses and white flower strings, for a royal wedding in Jaipur.',
     account: [
-      'The couple kept the other functions simple, so that the wedding day would be the highlight of the three days.',
-      'We did the planning and the décor: a carved golden mandap, red and ivory flowers, and white flower strings hanging over the couple.',
+      'A royal look for a Jaipur wedding, in red, ivory and gold.',
+      'The mandap is carved and golden, with red flowers on every side and white flower strings hanging from the roof.',
     ],
     images: [],
   },
   {
-    slug: 'sacred-fire-wedding-colombo',
+    slug: 'marigold-wedding-colombo',
     title: 'A wedding by the sea in Colombo',
     place: 'Colombo, Sri Lanka',
-    venue: 'Cinnamon Life, City of Dreams',
-    style: 'Saffron, marigold and gold',
+    venue: 'A city hotel by the sea, Colombo',
+    style: 'Marigold, orange and red',
     cover: photos.colombo,
     shape: 'wide',
-    summary: 'An open-air mandap covered in marigold, with a theme based on Agni, the sacred fire.',
+    summary: 'An open-air mandap with marigold strings and decorated elephants.',
     account: [
-      'This wedding was planned under the open sky, next to the ocean. The theme was Agni, the sacred fire of the pheras.',
-      'We used the colours of fire: saffron, marigold and gold. Flowers hung from the mandap, with candles and natural materials all around.',
+      'An outdoor wedding in the city, close to the sea.',
+      'Marigold strings hang from the mandap, with rows of red chairs in front. In the evening, the lights and sparklers come on.',
     ],
     images: [photos.colomboSeating, photos.colomboNight, photos.colomboDetail],
   },
@@ -55,45 +53,44 @@ export const celebrations: Celebration[] = [
     slug: 'beach-wedding-kalutara',
     title: 'A sunset beach wedding in Sri Lanka',
     place: 'Kalutara, Sri Lanka',
-    venue: 'Anantara Kalutara Resort',
-    style: 'Orange and warm wood',
+    venue: 'A beach resort, Kalutara',
+    style: 'Orange and white',
     cover: photos.archWalk,
     shape: 'arch',
     summary: 'Orange arches, white flowers and golden lights, for a small evening wedding by the beach.',
     account: [
-      'A small and warm wedding, with the ocean behind it and golden light in the evening.',
-      'Guests walked in through a row of orange arches, with white flowers on the sides and lights below.',
+      'An evening look for a beach wedding, with warm lights and bright colour.',
+      'Guests walk in through a row of orange arches, with white flowers on the sides and lights below.',
     ],
     images: [],
   },
   {
-    slug: 'three-day-wedding-nandi-hills',
-    title: 'A three-day wedding near Nandi Hills',
+    slug: 'white-flower-wedding-bengaluru',
+    title: 'A white flower mandap in Bengaluru',
     place: 'Bengaluru, Karnataka',
-    venue: 'JW Marriott Golfshire, Bengaluru',
+    venue: 'A hill-view resort, Bengaluru',
     style: 'White and pink flowers',
-    length: '3 days',
-    cover: photos.nandiHills,
+    cover: photos.whiteMandap,
     shape: 'arch',
-    summary: 'A mandap under a roof of white flowers, for three days of dancing, laughter and family.',
+    summary: 'A night wedding under a full roof of white flowers.',
     account: [
-      'A three-day family wedding at the foot of Nandi Hills.',
-      'We did the planning and the décor. The mandap had a full roof of white flowers, with pink and red flowers on the sides.',
+      'A grand outdoor mandap, made to glow at night.',
+      'The mandap has a full roof of white flowers, with pink and red flowers on the sides.',
     ],
     images: [],
   },
   {
-    slug: 'two-cultures-wedding-jaipur',
-    title: 'Two cultures, one wedding in Jaipur',
+    slug: 'flower-tree-wedding-jaipur',
+    title: 'A flower tree wedding in Jaipur',
     place: 'Jaipur, Rajasthan',
-    venue: 'Le Méridien, Jaipur',
+    venue: 'A luxury hotel, Jaipur',
     style: 'Cream and pink flowers',
     cover: photos.flowerTree,
     shape: 'arch',
-    summary: 'A flower tree with long strings of cream flowers, for a wedding that joined two cultures.',
+    summary: 'A tall flower tree with long strings of cream flowers.',
     account: [
-      'This wedding brought together two families from two cultures.',
-      'We did the planning and the décor. A tall flower tree stood in the middle, with hundreds of flowers hanging from its branches.',
+      'A soft look in cream and pink, for an outdoor wedding.',
+      'A tall flower tree stands in the middle, with long flower strings hanging from its branches.',
     ],
     images: [],
   },
@@ -101,14 +98,14 @@ export const celebrations: Celebration[] = [
     slug: 'ivory-and-gold-wedding-kalutara',
     title: 'An ivory and gold wedding in Sri Lanka',
     place: 'Kalutara, Sri Lanka',
-    venue: 'Anantara Kalutara Resort',
+    venue: 'A beach resort, Kalutara',
     style: 'Ivory and gold',
     cover: photos.lilies,
     shape: 'arch',
-    summary: 'White lilies and roses by the Indian Ocean, for a couple from two different traditions.',
+    summary: 'Fresh white lilies and roses for a beach wedding.',
     account: [
-      'A destination wedding on the beach, with the traditions of both families.',
-      'We did the planning and the décor, in ivory and gold, with fresh white flowers.',
+      'A calm, elegant look for a wedding by the sea.',
+      'Ivory and gold, with fresh white flowers everywhere.',
     ],
     images: [],
   },

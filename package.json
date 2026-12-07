@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "archive:link": "node scripts/archive-link.mjs"
+    "archive:link": "node scripts/archive-link.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -20,6 +23,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.171.1"
   }
 }

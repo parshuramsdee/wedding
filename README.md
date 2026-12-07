@@ -1,6 +1,6 @@
-# Catapultt Weddings
+# Wedding planner site
 
-Next.js 16 site. A design pitch for the client. Company facts come from its public website and Instagram.
+Next.js 16 site. A design pitch. The brand (Saptapadi), contact details, founder and hotels are placeholders until the client approves.
 
 ## Run it
 
@@ -35,7 +35,8 @@ Every screen of the enquiry form is sent to `/api/enquiry` as soon as it is answ
 
 - Locally, each lead is a JSON file in `data/enquiries/` (ignored by git).
 - If `ENQUIRY_WEBHOOK_URL` is set, each screen is also POSTed there as JSON (Zapier, Make, Google Apps Script, a CRM).
-- **On Vercel or any read-only host the webhook is required**, because files cannot be written there.
+- On Cloudflare, each lead is an entry in the `ENQUIRIES` KV storage (dashboard: Storage & databases, then KV).
+- **On Vercel or any other read-only host the webhook is required**, because files cannot be written there.
 
 ## Private archive
 
@@ -44,3 +45,15 @@ npm run archive:link -- --family "Mehta" --days 14
 ```
 
 This prints a signed link to `/archive` that opens only for that family and stops working after the given days (1–90). It needs `ARCHIVE_SECRET` and `NEXT_PUBLIC_SITE_URL`. Changing the secret closes every link already sent.
+
+## Deploy to Cloudflare Workers
+
+In the Worker's build settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+| Build variable | `NEXT_PUBLIC_SITE_URL` = the site's public address |
+
+The Worker's name in the dashboard must match `name` and `service` in `wrangler.jsonc`. `ARCHIVE_SECRET` is a runtime secret, needed only for private album links. Test locally in the Workers runtime with `npm run cf:preview`.

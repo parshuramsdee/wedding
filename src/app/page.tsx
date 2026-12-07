@@ -116,7 +116,7 @@ export default function Home() {
       {/* ---------- Dusk: one photograph, one line ---------- */}
       <section className="dusk" aria-labelledby="dusk-title">
         <Photo photo={photos.mandapDusk} sizes="100vw" position="50% 62%" />
-        <h2 id="dusk-title">You enjoy the wedding. We’ll worry about the rest.</h2>
+        <h2 id="dusk-title">Be a guest at your own wedding.</h2>
       </section>
 
       {/* ---------- What we do ---------- */}
@@ -221,7 +221,7 @@ export default function Home() {
         <ul className="words grid">
           {words.map((w) => (
             <li key={w.by}>
-              <blockquote>“{w.quote}”</blockquote>
+              <blockquote>{w.quote}</blockquote>
               <p className="label">{w.by}</p>
             </li>
           ))}

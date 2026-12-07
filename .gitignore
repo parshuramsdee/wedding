@@ -43,3 +43,8 @@ next-env.d.ts
 
 # enquiries saved on disk
 /data/
+
+# cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*

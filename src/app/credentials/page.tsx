@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function CredentialsPage() {
   return (
     <>
-      <PageHead label="Credentials" title="What our clients say." lede="Real words from families and companies we have worked with." />
+      <PageHead label="Credentials" title="What our clients say." lede="Reviews from families and companies." />
 
       <section className="grid figures" aria-label="Our work">
         <div><b>{celebrations.length}</b><span className="label">Weddings in our gallery</span></div>
@@ -29,7 +29,7 @@ export default function CredentialsPage() {
         <ul className="words grid">
           {words.map((w) => (
             <li key={w.by}>
-              <blockquote>“{w.quote}”</blockquote>
+              <blockquote>{w.quote}</blockquote>
               <p className="label">{w.by}</p>
             </li>
           ))}

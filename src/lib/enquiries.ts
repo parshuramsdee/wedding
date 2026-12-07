@@ -1,14 +1,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { getCloudflareContext } from '@opennextjs/cloudflare'
 
 /**
- * Where enquiries go. Each enquiry is saved as one JSON file in data/enquiries/
- * (fine for a single server) and, when ENQUIRY_WEBHOOK_URL is set, forwarded there
- * after every step, so the house's CRM, email automation or a Slack channel sees a
- * lead as soon as the first screen is sent.
- *
- * On hosts with a read-only filesystem (Vercel, Netlify) the file write is skipped and
- * the webhook is the only destination, so set ENQUIRY_WEBHOOK_URL there.
+ * Where enquiries go. On Cloudflare each enquiry is one entry in the ENQUIRIES KV
+ * storage. Anywhere else it is one JSON file in data/enquiries/. When
+ * ENQUIRY_WEBHOOK_URL is set, it is also forwarded there after every step, so a CRM,
+ * email automation or Slack channel sees a lead as soon as the first screen is sent.
  */
 
 export type EnquiryRecord = {
@@ -22,8 +20,20 @@ export type EnquiryRecord = {
 
 const DIR = path.join(process.cwd(), 'data', 'enquiries')
 
-async function read(id: string): Promise<EnquiryRecord | null> {
+type Store = { get(key: string): Promise<string | null>; put(key: string, value: string): Promise<void> }
+
+/** The Cloudflare storage, or null when the site runs on an ordinary server. */
+function cloudStore(): Store | null {
   try {
+    return (getCloudflareContext().env as { ENQUIRIES?: Store }).ENQUIRIES ?? null
+  } catch {
+    return null
+  }
+}
+
+async function read(id: string, store: Store | null): Promise<EnquiryRecord | null> {
+  try {
+    if (store) return JSON.parse((await store.get(id)) ?? 'null') as EnquiryRecord | null
     return JSON.parse(await readFile(path.join(DIR, `${id}.json`), 'utf8')) as EnquiryRecord
   } catch {
     return null
@@ -37,7 +47,8 @@ export async function saveEnquiry(
   complete: boolean,
   nowIso: string,
 ): Promise<EnquiryRecord> {
-  const existing = await read(id)
+  const store = cloudStore()
+  const existing = await read(id, store)
   const record: EnquiryRecord = {
     id,
     createdAt: existing?.createdAt ?? nowIso,
@@ -49,11 +60,15 @@ export async function saveEnquiry(
 
   let stored = false
   try {
-    await mkdir(DIR, { recursive: true })
-    await writeFile(path.join(DIR, `${id}.json`), JSON.stringify(record, null, 2))
+    if (store) {
+      await store.put(id, JSON.stringify(record, null, 2))
+    } else {
+      await mkdir(DIR, { recursive: true })
+      await writeFile(path.join(DIR, `${id}.json`), JSON.stringify(record, null, 2))
+    }
     stored = true
   } catch (err) {
-    console.warn('[enquiry] could not write to disk:', (err as Error).message)
+    console.warn('[enquiry] could not save:', (err as Error).message)
   }
 
   const hook = process.env.ENQUIRY_WEBHOOK_URL

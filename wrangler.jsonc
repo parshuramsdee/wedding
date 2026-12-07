@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard, here and in "services" below.
+  "name": "wedding",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "wedding" }],
+  "images": { "binding": "IMAGES" },
+  // Enquiries are saved here. With no id, the first deploy creates the storage by itself.
+  "kv_namespaces": [{ "binding": "ENQUIRIES" }],
+  "observability": { "enabled": true }
+}

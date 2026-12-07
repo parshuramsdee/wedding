@@ -71,12 +71,11 @@ export const founder = {
   photo: null as string | null,
 }
 
-// Short extracts, word for word, from reviews on the client's website. Names are left out until the client approves.
-// CONFIRM: the first review is joined to another one there, so the family's name is not clear.
+// PLACEHOLDER: add real reviews here once the client approves. Do not invent any.
 export const words = [
-  { quote: 'They provided us the best services for our family’s first destination wedding in Jaipur.', by: 'Wedding family, Jaipur' },
-  { quote: 'We thank Catapultt for making this residential conference a success.', by: 'Company client, New Delhi' },
-  { quote: 'Service, food, room, entertainment and activities were all very nice. We really didn’t want to leave.', by: 'Guest, three-day conference' },
+  { quote: 'A review from a bride or groom will come here.', by: 'Sample review 1' },
+  { quote: 'A review from a parent will come here.', by: 'Sample review 2' },
+  { quote: 'A review from a company client will come here.', by: 'Sample review 3' },
 ] as const
 
 // Add genuine press mentions only. The section is hidden while this list is empty.

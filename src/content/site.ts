@@ -5,7 +5,7 @@
  */
 
 export const site = {
-  name: 'Catapultt Weddings',
+  name: 'Saptapadi Weddings', // PLACEHOLDER: temporary brand until the client approves
   description:
     'Indian wedding planners based in Delhi. We plan destination weddings in India, Sri Lanka and Dubai: venue, décor, food, guests and travel.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
@@ -25,8 +25,8 @@ export const site = {
     address: ['Office address', 'Delhi, India'],
   },
 
-  instagram: 'https://www.instagram.com/catapulttweddings/',
-  facebook: 'https://www.facebook.com/CatapulttWeddings/',
+  instagram: 'https://www.instagram.com/', // PLACEHOLDER
+  facebook: 'https://www.facebook.com/', // PLACEHOLDER
 
   // Films. Leave a value empty and the page shows the poster photo instead.
   // Put .mp4 files in public/film and give their paths, for example '/film/hero.mp4'.

@@ -8,7 +8,7 @@ import { site } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'About us',
-  description: `${site.name} is a destination wedding and event company from Delhi, working in India, Sri Lanka and Cambodia.`,
+  description: `${site.name} plans Indian weddings and events, in India and abroad.`,
 }
 
 export default function AboutPage() {
@@ -20,8 +20,8 @@ export default function AboutPage() {
         <ArchPhoto photo={photos.mandapDusk} sizes="(max-width: 900px) 86vw, 40vw" className="about-arch" />
         <div className="about-text">
           <h2 id="story-title" className="label">Who we are</h2>
-          <p>Catapultt is a destination wedding and event management company. We have a strong presence in India, Sri Lanka and Cambodia.</p>
-          <p>We believe in one simple thing: do what you love, and success will follow.</p>
+          <p>We plan weddings and events in India and abroad, for big families and small ones.</p>
+          <p>We believe a wedding should be a happy time for the family too, not only for the guests.</p>
           <p>We plan each wedding around your family, your traditions and your budget.</p>
           <Link className="link" href="/team">Meet the team</Link>
         </div>

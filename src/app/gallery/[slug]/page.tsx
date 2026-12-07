@@ -6,6 +6,9 @@ import { EnquireButton } from '@/components/Enquiry'
 import { ArchPhoto, Photo } from '@/components/Photo'
 import { celebrations, getCelebration } from '@/content/celebrations'
 
+// Any other address is a 404.
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return celebrations.map((c) => ({ slug: c.slug }))
 }
@@ -63,7 +66,6 @@ async function Celebration({ params }: Pick<PageProps<'/gallery/[slug]'>, 'param
           <dl className="cel-facts">
             <div><dt className="label">Venue</dt><dd>{c.venue}</dd></div>
             <div><dt className="label">Colours</dt><dd>{c.style}</dd></div>
-            {c.length && <div><dt className="label">Length</dt><dd>{c.length}</dd></div>}
           </dl>
         </div>
         <ArchPhoto photo={c.cover} sizes="(max-width: 820px) 86vw, 36vw" className="cel-arch" priority reveal={false} />

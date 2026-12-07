@@ -6,6 +6,9 @@ import { EnquireButton } from '@/components/Enquiry'
 import { Photo } from '@/components/Photo'
 import { articles, getArticle } from '@/content/journal'
 
+// Any other address is a 404.
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }))
 }

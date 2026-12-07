@@ -21,8 +21,8 @@ export const photos = {
   flowerTree: p('flower-tree.jpg', 620, 768, 'Long strings of cream flowers hanging from a carved tree'), // CLIENT
   lilies: p('lilies.jpg', 620, 775, 'White lilies and roses, close up'), // CLIENT
   archWalk: p('arch-walk.jpg', 620, 775, 'A walk of terracotta arches at night, edged with white flowers and lit from below'), // CLIENT
-  tajAmer: p('wedding-taj-amer.jpg', 620, 775, 'A carved golden mandap with red flowers and white flower strings, at night'), // CLIENT
-  nandiHills: p('wedding-nandi-hills.jpg', 620, 775, 'A mandap under a roof of white flowers, lit at night'), // CLIENT
+  redIvory: p('wedding-red-ivory.jpg', 620, 775, 'A carved golden mandap with red flowers and white flower strings, at night'), // CLIENT
+  whiteMandap: p('wedding-white-mandap.jpg', 620, 775, 'A mandap under a roof of white flowers, lit at night'), // CLIENT
   colombo: p('wedding-colombo.jpg', 1440, 959, 'A marigold mandap with decorated elephants on each side'), // CLIENT
   colomboSeating: p('wedding-colombo-seating.jpg', 1440, 959, 'Rows of red chairs and marigold pots in front of the mandap'), // CLIENT
   colomboDetail: p('wedding-colombo-detail.jpg', 1440, 959, 'Orange lilies, pearls and a candle on a wooden table'), // CLIENT
